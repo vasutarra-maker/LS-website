@@ -168,12 +168,12 @@ const PARTNER_LOGOS: PartnerLogoItem[] = [
 
 export function PartnersMarquee() {
   return (
-    <section id="partners" className="ls-partners-section" aria-label="Our Partners">
+    <section id="partners" className="ls-partners-section" aria-label="Our Trusted Clients">
       <div className="rn-container">
         <FadeOnScroll>
           <div className="ls-partners-head">
             <h2 className="ls-partners-title">
-              Our <span>Partners</span>
+              Our <span>Trusted Clients</span>
             </h2>
           </div>
         </FadeOnScroll>

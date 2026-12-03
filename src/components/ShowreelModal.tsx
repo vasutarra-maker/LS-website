@@ -8,7 +8,7 @@ interface ShowreelModalProps {
   onClose: () => void;
 }
 
-const VIDEO_SRC = asset('/images/Indian_data.mp4');
+const VIDEO_SRC = asset('/images/Logistics_Studio_Showreel_SFX.mp4');
 
 export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
   const modalBoxRef = useRef<HTMLDivElement>(null);
