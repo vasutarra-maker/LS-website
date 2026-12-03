@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { SERVICE_LINES } from '../data/logisticsData';
 import { FadeOnScroll } from '../components/FadeOnScroll';
 import { MagneticButton } from '../components/MagneticButton';
+import { ServicesShowcase } from '../components/ServicesShowcase';
 
 export function ServicesPage() {
   const { slug } = useParams();
@@ -27,7 +28,7 @@ export function ServicesPage() {
             to="/services/"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 14, color: 'var(--brand-tertiary)', fontWeight: 500, marginBottom: 20 }}
           >
-            <ArrowLeft size={16} /> All 6 Service Lines
+            <ArrowLeft size={16} /> All Services
           </Link>
 
           {/* Responsive Hero Split */}
@@ -41,7 +42,7 @@ export function ServicesPage() {
             }}
           >
             <div>
-              <div className="rn-headline">Best fit · {srv.bestFit}</div>
+              <div className="rn-headline">{srv.groupLabel} · {srv.bestFit}</div>
               <h1 style={{ fontSize: 'var(--text-h1)', marginBottom: 18, lineHeight: 1.15 }}>{srv.title}</h1>
               <p style={{ fontSize: 'clamp(16px, 2vw, 19px)', color: 'var(--color-muted)', lineHeight: 1.65, marginBottom: 28 }}>
                 {srv.inOneLine}
@@ -50,7 +51,7 @@ export function ServicesPage() {
                 <MagneticButton to={`/contact/?service=${encodeURIComponent(srv.title)}`} variant="brand" size="md">
                   Discuss {srv.title}
                 </MagneticButton>
-                {srv.slug === 'edi-services' && (
+                {srv.slug === 'integration-edi' && (
                   <MagneticButton to="/edi/" variant="outline" size="md">
                     Explore 10 EDI Areas
                   </MagneticButton>
@@ -96,6 +97,43 @@ export function ServicesPage() {
               </div>
             ))}
           </div>
+
+          {srv.subItems && (
+            <div style={{ marginBottom: 24, padding: 26, borderRadius: 22, border: '1px solid var(--color-line)', background: 'var(--color-surface)' }}>
+              <h2 style={{ fontSize: 19, marginBottom: 16 }}>Included Agents &amp; Capabilities</h2>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+                {srv.subItems.map((item) => (
+                  <div
+                    key={item.code}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      padding: '12px 14px',
+                      borderRadius: 14,
+                      background: 'var(--color-soft)',
+                      border: '1px solid var(--color-line)',
+                      fontSize: 14.5,
+                      fontWeight: 500,
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: 12,
+                        fontWeight: 700,
+                        color: srv.accentColor,
+                        minWidth: 22,
+                      }}
+                    >
+                      {item.code}
+                    </span>
+                    <span>{item.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 22, marginBottom: 56 }}>
             <div style={{ padding: 26, borderRadius: 22, border: '1px solid var(--color-line)', background: 'var(--color-surface)' }}>
@@ -161,114 +199,15 @@ export function ServicesPage() {
         </div>
 
         <div className="rn-headline">Services at a Glance</div>
-        <h1 style={{ fontSize: 'var(--text-h1)', maxWidth: 860, marginBottom: 16 }}>
-          Six specialized service lines built for logistics only
+        <h1 style={{ fontSize: 'var(--text-h1)', maxWidth: 900, marginBottom: 16 }}>
+          AI &amp; Automation Solutions + Engineering &amp; Integration Services
         </h1>
-        <p style={{ fontSize: 'clamp(16px, 1.8vw, 18px)', color: 'var(--color-muted)', maxWidth: 780, lineHeight: 1.65, marginBottom: 32 }}>
-          Many clients start with EDI or a single modernization project and add other service lines once trust is in place. Jump straight to any service below.
+        <p style={{ fontSize: 'clamp(16px, 1.8vw, 18px)', color: 'var(--color-muted)', maxWidth: 780, lineHeight: 1.65, marginBottom: 42 }}>
+          Autonomous freight &amp; back-office agents alongside core TMS, EDI, mobile, and production support engineering built around your systems.
         </p>
 
-        {/* Quick Jump Pills */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 32 }}>
-          {SERVICE_LINES.map((srv) => (
-            <a
-              key={srv.slug}
-              href={`#${srv.slug}`}
-              style={{
-                padding: '8px 16px',
-                borderRadius: 99,
-                border: '1px solid var(--color-line)',
-                background: 'var(--color-soft)',
-                fontSize: 13.5,
-                fontWeight: 500,
-              }}
-            >
-              {srv.title}
-            </a>
-          ))}
-        </div>
+        <ServicesShowcase showNumbers />
       </FadeOnScroll>
-
-      {/* Services Summary Table */}
-      <FadeOnScroll>
-        <div className="ls-table-wrap" style={{ marginBottom: 44 }}>
-          <table className="ls-table">
-            <thead>
-              <tr>
-                <th>Service</th>
-                <th>In one line</th>
-                <th>Best fit</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SERVICE_LINES.map((srv) => (
-                <tr key={srv.slug}>
-                  <td style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
-                    <Link to={`/services/${srv.slug}/`} style={{ color: 'var(--brand-tertiary)' }}>
-                      {srv.title}
-                    </Link>
-                  </td>
-                  <td>{srv.inOneLine}</td>
-                  <td style={{ color: 'var(--color-muted)' }}>{srv.bestFit}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </FadeOnScroll>
-
-      {/* Rich Visual Cards */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-        {SERVICE_LINES.map((srv, idx) => (
-          <FadeOnScroll key={srv.slug} delay={idx * 0.04}>
-            <section
-              id={srv.slug}
-              style={{
-                borderRadius: 24,
-                overflow: 'hidden',
-                background: 'var(--color-soft)',
-                border: '1px solid var(--color-line)',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              }}
-            >
-              <div style={{ minHeight: 230, maxHeight: 340, position: 'relative' }}>
-                <img
-                  src={srv.image}
-                  alt={srv.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
-              </div>
-
-              <div style={{ padding: 'clamp(22px, 3vw, 34px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 14 }}>
-                <div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--brand-secondary)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>
-                    Best fit: {srv.bestFit}
-                  </div>
-                  <h2 style={{ fontSize: 'var(--text-h3)', marginBottom: 10 }}>{srv.title}</h2>
-                  <p style={{ fontSize: 15, color: 'var(--color-muted)', lineHeight: 1.65, marginBottom: 12 }}>
-                    {srv.whatItIs}
-                  </p>
-                  <p style={{ fontSize: 14, color: 'var(--color-ink)', lineHeight: 1.6 }}>
-                    <strong>How we deliver it:</strong> {srv.howWeDeliverIt}
-                  </p>
-                </div>
-
-                <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', paddingTop: 8 }}>
-                  <MagneticButton to={`/services/${srv.slug}/`} variant="brand" size="sm">
-                    View Full Breakdown
-                  </MagneticButton>
-                  {srv.slug === 'edi-services' && (
-                    <MagneticButton to="/edi/" variant="outline" size="sm">
-                      All 10 EDI Areas
-                    </MagneticButton>
-                  )}
-                </div>
-              </div>
-            </section>
-          </FadeOnScroll>
-        ))}
-      </div>
     </div>
   );
 }

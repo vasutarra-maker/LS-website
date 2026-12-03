@@ -109,6 +109,13 @@
   align-items: start;
 }
 
+.rn-megamenu-grid-services {
+  display: grid;
+  grid-template-columns: 260px 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
 .rn-megamenu-col-title {
   display: block;
   font-family: var(--font-display);

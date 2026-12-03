@@ -9,13 +9,23 @@ export interface NavColumn {
   links: NavLinkItem[];
 }
 
+export const AI_SOLUTIONS_NAV: NavLinkItem[] = [
+  { label: 'Freight Operations', to: '/services/freight-operations/' },
+  { label: 'Finance & Back Office', to: '/services/finance-back-office/' },
+  { label: 'Conversation & Insight', to: '/services/conversation-insight/' },
+  { label: 'Build & Automate', to: '/services/build-automate/' },
+];
+
+export const ENGINEERING_SERVICES_NAV: NavLinkItem[] = [
+  { label: 'Enterprise Solutions', to: '/services/enterprise-solutions/' },
+  { label: 'Integration & EDI', to: '/services/integration-edi/' },
+  { label: 'Mobile Development', to: '/services/mobile-development/' },
+  { label: 'Technology & Support', to: '/services/technology-support/' },
+];
+
 export const SERVICE_LINES_NAV: NavLinkItem[] = [
-  { label: 'EDI Services', to: '/services/edi-services/' },
-  { label: 'Strategy & Development', to: '/services/strategy-development/' },
-  { label: 'Dedicated Teams / Staff Augmentation', to: '/services/dedicated-teams/' },
-  { label: 'AI & Data Science', to: '/services/ai-data-science/' },
-  { label: 'Legacy Migration & Modernization', to: '/services/legacy-migration/' },
-  { label: 'Supply Chain Sustainability', to: '/services/supply-chain-sustainability/' },
+  ...AI_SOLUTIONS_NAV,
+  ...ENGINEERING_SERVICES_NAV,
 ];
 
 export const EDI_CAPABILITIES_NAV: NavLinkItem[] = [

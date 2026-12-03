@@ -11,7 +11,7 @@ export function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [companyType, setCompanyType] = useState('3PL');
-  const [serviceLine, setServiceLine] = useState('EDI Services');
+  const [serviceLine, setServiceLine] = useState('Freight Operations');
   const [platform, setPlatform] = useState('BizTalk Server');
   const [model, setModel] = useState('Project');
   const [details, setDetails] = useState('');

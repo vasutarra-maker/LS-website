@@ -1,14 +1,24 @@
 import { asset } from '../utils/asset';
 
+export interface ServiceSubItem {
+  code: string;
+  label: string;
+}
+
+export type ServiceGroupId = 'ai-automation' | 'engineering-integration';
+
 export interface ServiceLine {
   slug: string;
   title: string;
+  group: ServiceGroupId;
+  groupLabel: string;
   inOneLine: string;
   bestFit: string;
   whatItIs: string;
   whoItsFor: string;
   howWeDeliverIt: string;
   whyItMatters: string;
+  subItems?: ServiceSubItem[];
   highlights: string[];
   techStack?: string[];
   image: string;
@@ -70,142 +80,223 @@ export interface WhyPoint {
 export const HERO_STATS = [
   { value: 14, suffix: ' years', label: 'building technology for one industry only: logistics' },
   { value: 400, suffix: '+', label: 'engineers who know load tenders, ASNs, and freight invoices' },
-  { value: 6, suffix: '', label: 'specialized logistics technology service lines' },
+  { value: 8, suffix: '', label: 'AI, automation & logistics engineering service pillars' },
   { value: 33, suffix: '+', label: 'EDI X12 document standards across road, ocean, rail & WMS' },
 ];
 
 export const SERVICE_LINES: ServiceLine[] = [
   {
-    slug: 'edi-services',
-    title: 'EDI Services',
-    inOneLine:
-      'Every part of EDI, from onboarding a new trading partner to support, mapping, integration and platform migration',
-    bestFit: '3PLs, freight and warehousing teams with many trading partners',
+    slug: 'freight-operations',
+    title: 'Freight Operations',
+    group: 'ai-automation',
+    groupLabel: '01 · AI & Automation Solutions',
+    inOneLine: 'Loads, orders, rates and shipment visibility, handled by agents.',
+    bestFit: 'Freight brokerages, 3PLs, carriers & dispatch teams',
     whatItIs:
-      'We cover the whole EDI lifecycle: planning, onboarding, mapping, integration, connectivity, testing, support, full management and modernization on the platforms you already run.',
+      'Autonomous AI agents across loadboards, order entry, pricing engines, and live shipment exception tracking.',
     whoItsFor:
-      '3PLs, freight forwarders, carriers and warehouse operators that send and receive large volumes of EDI with customers, carriers, vendors and retailers.',
+      'Freight operations teams looking to eliminate repetitive loadboard refreshing, email-to-order re-keying, manual quoting, and reactive check calls.',
     howWeDeliverIt:
-      'Whether you trade with 40 partners or 400, we handle all ten stages of the EDI lifecycle across BizTalk Server, Cleo, IBM Sterling B2B Integrator, and CData — from initial assessment through 24/7 monitoring and phased migration.',
+      'We deploy domain-trained agents directly into your TMS, email inboxes, loadboards, and carrier feeds: (1) Loadboard Management Agent, (2) Email-to-Order Agent, (3) Intelligent Pricing Engine, and (5) Tracking & Exception Management.',
     whyItMatters:
-      'Most providers handle only one slice of EDI. When a document breaks, orders stall, invoices delay, and chargebacks hit immediately. One domain-experienced partner keeps everything moving.',
-    highlights: [
-      'End-to-end coverage across 9 operational areas + 4 enterprise platforms',
-      'X12 Truckload/LTL, Ocean, Rail, Warehousing, Retail & Finance documents',
-      'AS2, SFTP/FTPS, VAN, HTTPS/API bridges & Cleo MFT',
-      'Side-by-side legacy BizTalk, Sterling & Cleo modernization',
+      'Quotes go out faster, tender-to-order turnaround drops from minutes to seconds, and dispatchers focus only on real exceptions.',
+    subItems: [
+      { code: '1', label: 'Loadboard Management Agent' },
+      { code: '2', label: 'Email-to-Order Agent' },
+      { code: '3', label: 'Intelligent Pricing Engine' },
+      { code: '5', label: 'Tracking & Exception Management' },
     ],
-    techStack: ['BizTalk Server', 'Cleo', 'IBM Sterling B2B Integrator', 'CData', 'X12', 'AS2 / SFTP'],
+    highlights: [
+      '1 · Loadboard Management Agent for continuous capacity & rate matching',
+      '2 · Email-to-Order Agent turning unstructured shipper emails into TMS orders',
+      '3 · Intelligent Pricing Engine built on lane, margin & spot telemetry',
+      '5 · Tracking & Exception Management for proactive milestone alerts',
+    ],
+    techStack: ['Agentic Workflows', 'TMS APIs', 'Email / EDI Parsing', 'ML Rate Modeling'],
+    image: asset('/images/ai-freight.jpg'),
+    accentColor: '#f2652f',
+  },
+  {
+    slug: 'finance-back-office',
+    title: 'Finance & Back Office',
+    group: 'ai-automation',
+    groupLabel: '01 · AI & Automation Solutions',
+    inOneLine: 'Invoices and shipping documents, processed without re-keying.',
+    bestFit: 'Logistics billing, AP/AR, audit & back-office document teams',
+    whatItIs:
+      'Automated document extraction, validation, and reconciliation for freight invoices, BOLs, and PODs.',
+    whoItsFor:
+      'Accounting and back-office logistics teams burdened by manual rate matching, accessorial checks, and handwritten or PDF shipping paperwork.',
+    howWeDeliverIt:
+      'We connect (4A) Invoice Processing Agent and (4B) BOL, POD & Document Agent directly to your TMS, ERP, and EDI 210 billing streams — flagging discrepancies and routing clean documents straight through.',
+    whyItMatters:
+      'DSO shrinks, billing disputes drop, and finance teams scale shipment volume without adding headcount.',
+    subItems: [
+      { code: '4A', label: 'Invoice Processing Agent' },
+      { code: '4B', label: 'BOL, POD & Document Agent' },
+    ],
+    highlights: [
+      '4A · Invoice Processing Agent with line-item audit & rate verification',
+      '4B · BOL, POD & Document Agent extracting structured data from scans & PDFs',
+      'Zero manual re-keying between paperwork, ERP & TMS billing',
+    ],
+    techStack: ['Document AI', 'OCR & Vision Models', 'EDI 210 / ERP Sync', 'Exception Rules'],
     image: asset('/images/edi-flow.jpg'),
     accentColor: '#002ca0',
   },
   {
-    slug: 'strategy-development',
-    title: 'Strategy & Development',
-    inOneLine:
-      'Technology roadmaps, architecture and custom software, planned and built by the same team',
-    bestFit: 'Companies planning a new platform or a large technology investment',
+    slug: 'conversation-insight',
+    title: 'Conversation & Insight',
+    group: 'ai-automation',
+    groupLabel: '01 · AI & Automation Solutions',
+    inOneLine: 'Instant answers, analytics and calls for teams and customers.',
+    bestFit: 'Customer support, carrier sales, dispatch & leadership teams',
     whatItIs:
-      'Technology planning and custom software for logistics operations, from roadmap and architecture through to build.',
+      'Conversational chatbots, instant on-demand operational analytics, and automated freight voice agents.',
     whoItsFor:
-      '3PL, freight and warehousing companies planning a new platform, a customer portal, or a major technology investment. These teams want a partner who understands the business, not just the code.',
+      'Logistics organizations handling high call and chat volume for shipment status, carrier check-calls, dock scheduling, and instant reporting queries.',
     howWeDeliverIt:
-      'Architects with logistics experience work with our development teams, so the plan and the build come from one partner. We build in Java and Spring Boot, Python, Ruby on Rails, React, and native mobile for iOS and Android. Infrastructure is managed as code in Terraform.',
+      'We implement (6) Chat Bot connected to live shipment/order state, (7) Analytics on the Fly turning plain-English questions into lane/margin insights, and (8) Voice Agents automating routine carrier and customer phone calls.',
     whyItMatters:
-      'When the strategy firm and the build team are different companies, a lot gets lost in the handover. One team that owns both delivers what was actually planned.',
-    highlights: [
-      'Unified logistics architecture & full-cycle delivery',
-      'Customer portals, TMS/WMS extensions & carrier apps',
-      'Infrastructure as Code managed cleanly in Terraform',
+      'Customers and internal teams get real-time answers in seconds while reps spend their time on high-value relationships and negotiations.',
+    subItems: [
+      { code: '6', label: 'Chat Bot' },
+      { code: '7', label: 'Analytics on the Fly' },
+      { code: '8', label: 'Voice Agents' },
     ],
-    techStack: ['Java & Spring Boot', 'Python', 'Ruby on Rails', 'React', 'iOS & Android', 'Terraform'],
+    highlights: [
+      '6 · Chat Bot grounded in live order, load & warehouse telemetry',
+      '7 · Analytics on the Fly for instant natural-language operational BI',
+      '8 · Voice Agents for automated check calls & status confirmation',
+    ],
+    techStack: ['Conversational AI', 'Voice AI Telephony', 'Natural Language SQL', 'TMS / WMS Data'],
     image: asset('/images/hero-logistics.jpg'),
-    accentColor: '#f2652f',
-  },
-  {
-    slug: 'dedicated-teams',
-    title: 'Dedicated Teams / Staff Augmentation',
-    inOneLine: 'Engineers who already know logistics, working inside your team',
-    bestFit: 'Teams that need more capacity without a long ramp up',
-    whatItIs:
-      'Experienced engineers who already understand logistics, working as part of your team.',
-    whoItsFor:
-      'Logistics companies that need more engineering capacity quickly and don’t want to spend months teaching new people what an ASN or a load tender is.',
-    howWeDeliverIt:
-      'We draw from our 400 engineer bench, built over 14 years in this industry. Engineers come in already familiar with EDI, freight and warehousing systems. You can add a single specialist or a full team with its own lead, and change the size of the team as your workload changes.',
-    whyItMatters:
-      'Generalist contractors take time to learn the domain, and you pay for that learning. Domain experienced engineers are productive from the first sprint.',
-    highlights: [
-      '400+ engineer bench built over 14 years in logistics',
-      'Zero domain ramp-up: fluent in 204 tenders, 856 ASNs, WMS & TMS',
-      'Scale from 1 specialist to full multi-disciplinary squad with a lead',
-    ],
-    techStack: ['EDI Engineers', 'Java / Python / Rails', 'React & Mobile', 'QA & DevOps'],
-    image: asset('/images/warehouse-ops.jpg'),
-    accentColor: '#1368f6',
-  },
-  {
-    slug: 'ai-data-science',
-    title: 'AI & Data Science',
-    inOneLine: 'Forecasting, pattern detection and automation built on your operational data',
-    bestFit: 'Freight forwarders and warehouse operators',
-    whatItIs: 'Applied AI and data science for freight and warehouse operations.',
-    whoItsFor:
-      'Freight forwarders and warehouse operators who want to move from reacting to problems to predicting them.',
-    howWeDeliverIt:
-      'We start with the operational data you already have, much of which flows through EDI and your TMS and WMS. From there we build models and automation for forecasting, spotting patterns and exceptions, and cutting manual work. Where it fits, we use platforms such as IBM watsonx.',
-    whyItMatters:
-      'Logistics produces huge amounts of data that rarely gets used beyond reporting. Using it well means fewer surprises, better planning and fewer people doing repetitive work.',
-    highlights: [
-      'Demand, volume & capacity forecasting from TMS/WMS/EDI streams',
-      'Automated exception & anomaly detection across shipments',
-      'Enterprise AI integration including IBM watsonx',
-    ],
-    techStack: ['Python', 'IBM watsonx', 'EDI / TMS / WMS Telemetry', 'ML Forecasting'],
-    image: asset('/images/ai-freight.jpg'),
     accentColor: '#081c54',
   },
   {
-    slug: 'legacy-migration',
-    title: 'Legacy Migration & Modernization',
-    inOneLine: 'Moving off ageing applications and integration platforms without breaking live operations',
-    bestFit: 'Companies on older BizTalk, Cleo or in-house EDI systems',
-    whatItIs: 'Moving from ageing applications and integration platforms to modern technology.',
+    slug: 'build-automate',
+    title: 'Build & Automate',
+    group: 'ai-automation',
+    groupLabel: '01 · AI & Automation Solutions',
+    inOneLine: 'Workflow automation, custom AI models and agentic AI.',
+    bestFit: 'Logistics enterprises building proprietary automation & AI pipelines',
+    whatItIs:
+      'End-to-end RPA, workflow orchestration, custom model training, document pipelines, and multi-agent systems tailored to logistics workflows.',
     whoItsFor:
-      'Companies running core operations on older BizTalk, Cleo or in house systems that are expensive to maintain and hard to change.',
+      'Operations and technology leaders ready to replace manual multi-system processes with bespoke automation and domain-tuned AI models.',
     howWeDeliverIt:
-      'We know the legacy platforms well (BizTalk Server, Cleo, IBM Sterling B2B Integrator) and we know the modern stack that replaces them. We migrate in phases, run old and new side by side, and switch over only when the new system is proven, so live operations and trading partners are never put at risk.',
+      'Our AI engineers build (9) RPA & Workflow Automation, (10) Model Training & Document Processing pipelines trained on your historical freight records, and (11) Agentic AI Solutions that reason across systems with human-in-the-loop guardrails.',
     whyItMatters:
-      'Waiting on legacy systems gets more expensive each year as skills disappear and vendors end support. A planned migration is cheaper and safer than an emergency one.',
-    highlights: [
-      'Zero-disruption phased side-by-side migrations',
-      'Deep expertise in older BizTalk, Cleo, Sterling & custom scripts',
-      'Cloud modernization, VAN reduction & modern API enablement',
+      'Instead of brittle point scripts or generic SaaS bots, you own production-grade automation tailored cleanly to your exact business rules.',
+    subItems: [
+      { code: '9', label: 'RPA & Workflow Automation' },
+      { code: '10', label: 'Model Training & Document Processing' },
+      { code: '11', label: 'Agentic AI Solutions' },
     ],
-    techStack: ['BizTalk Server', 'Cleo', 'IBM Sterling', 'Terraform', 'Modern Cloud APIs'],
-    image: asset('/images/platforms-migration.jpg'),
-    accentColor: '#eb3d4a',
+    highlights: [
+      '9 · RPA & Workflow Automation connecting legacy portals & modern APIs',
+      '10 · Model Training & Document Processing on your freight datasets',
+      '11 · Agentic AI Solutions built with auditability & operational guardrails',
+    ],
+    techStack: ['Agentic Orchestration', 'Python & ML', 'RPA Workflows', 'Custom Document Pipelines'],
+    image: asset('/images/warehouse-ops.jpg'),
+    accentColor: '#0284c7',
   },
   {
-    slug: 'supply-chain-sustainability',
-    title: 'Supply Chain Sustainability',
-    inOneLine: 'Technology support for sustainability commitments',
-    bestFit: 'Logistics companies with emissions or reporting targets',
-    whatItIs: 'Technology that helps logistics companies meet their sustainability commitments.',
+    slug: 'enterprise-solutions',
+    title: 'Enterprise Solutions',
+    group: 'engineering-integration',
+    groupLabel: '02 · Engineering & Integration Services',
+    inOneLine: 'TMS modules, APIs, web apps, documents',
+    bestFit: '3PLs, freight forwarders & logistics enterprises scaling core software',
+    whatItIs:
+      'Custom logistics platform engineering across TMS modules, partner/customer web portals, enterprise APIs, and automated document generation.',
     whoItsFor:
-      'Logistics companies with emissions targets, customer sustainability requirements or reporting obligations.',
+      'Logistics companies building new TMS capabilities, shipper portals, carrier dashboards, or replacing rigid spreadsheets and disconnected tools.',
     howWeDeliverIt:
-      'Working alongside your operations and ESG stakeholders, we implement emissions data capture and reporting pipelines, route and load optimisation, and automated sustainability data aggregation directly from partner EDI and telematics feeds.',
+      'Our logistics-native architects and full-stack squads design and build scalable TMS modules, high-throughput REST/GraphQL APIs, modern React web apps, and automated document engines around your existing systems.',
     whyItMatters:
-      'Shippers increasingly choose logistics partners partly on sustainability performance. Reliable data and reporting are becoming a commercial requirement.',
+      'Software built around how loads, ratings, orders, and settlements actually work reduces operational friction and scales cleanly with volume.',
     highlights: [
-      'Automated emissions data capture & shipper reporting',
-      'Route and load optimisation to reduce empty miles',
-      'Data extraction from partner EDI and fleet telematics',
+      'Custom TMS modules tailored to brokerage, 3PL & fleet workflows',
+      'High-reliability APIs & customer/carrier self-service web apps',
+      'Automated freight document generation & lifecycle management',
     ],
-    techStack: ['Telematics APIs', 'EDI 214/315 Telemetry', 'Python Analytics', 'ESG Dashboards'],
-    image: asset('/images/sustainability-chain.jpg'),
-    accentColor: '#edad4f',
+    techStack: ['TMS Modules', 'REST / GraphQL APIs', 'React Web Apps', 'Cloud Architecture'],
+    image: asset('/images/hero-logistics.jpg'),
+    accentColor: '#002ca0',
+  },
+  {
+    slug: 'integration-edi',
+    title: 'Integration & EDI',
+    group: 'engineering-integration',
+    groupLabel: '02 · Engineering & Integration Services',
+    inOneLine: 'EDI, TMS and API connectivity',
+    bestFit: '3PLs, warehouses & carriers connecting partners, ERPs and TMS/WMS',
+    whatItIs:
+      'End-to-end EDI lifecycle delivery paired with seamless TMS, WMS, ERP, and modern API connectivity.',
+    whoItsFor:
+      'Operations teams onboarding trading partners cleanly, bridging X12/EDIFACT with JSON APIs, and running mission-critical BizTalk, Cleo, Sterling, or CData environments.',
+    howWeDeliverIt:
+      'We handle partner onboarding, mapping, AS2/SFTP/VAN connectivity, 997/999 compliance testing, direct TMS/ERP/WMS integration, and side-by-side platform modernization without disrupting live freight.',
+    whyItMatters:
+      'Every tender, ASN, status update, and freight invoice moves reliably across trading partners and core systems with zero manual re-entry.',
+    highlights: [
+      'Full EDI lifecycle across BizTalk, Cleo, IBM Sterling & CData',
+      'X12 / EDIFACT to REST API, TMS & WMS connectivity bridges',
+      'Trading partner onboarding, compliance testing & side-by-side migrations',
+    ],
+    techStack: ['BizTalk Server', 'Cleo', 'IBM Sterling', 'CData', 'X12 & API Bridges'],
+    image: asset('/images/edi-flow.jpg'),
+    accentColor: '#1368f6',
+  },
+  {
+    slug: 'mobile-development',
+    title: 'Mobile Development',
+    group: 'engineering-integration',
+    groupLabel: '02 · Engineering & Integration Services',
+    inOneLine: 'Android, iOS and cross-platform apps',
+    bestFit: 'Fleets, last-mile carriers, drivers & warehouse floor teams',
+    whatItIs:
+      'Native Android, iOS, and cross-platform mobile applications engineered for drivers, dispatchers, and warehouse operations.',
+    whoItsFor:
+      'Carriers, 3PLs, and warehouse operators equipping drivers and floor staff with fast load acceptance, GPS tracking, ePOD capture, and barcode scanning.',
+    howWeDeliverIt:
+      'We build offline-capable mobile apps synced directly with your TMS, WMS, and dispatch systems — covering driver companion apps, real-time document capture, push alerts, and yard/warehouse mobility.',
+    whyItMatters:
+      'Drivers and warehouse crews get reliable mobile workflows in low-signal yards and highways while dispatch receives instant status and POD updates.',
+    highlights: [
+      'Native Android, iOS & cross-platform logistics mobile apps',
+      'Driver workflow, GPS breadcrumbs & instant ePOD photo capture',
+      'Offline-resilient sync with TMS, WMS & carrier portals',
+    ],
+    techStack: ['Android', 'iOS', 'Cross-Platform Mobile', 'Offline Sync & Geolocation'],
+    image: asset('/images/warehouse-ops.jpg'),
+    accentColor: '#f2652f',
+  },
+  {
+    slug: 'technology-support',
+    title: 'Technology & Support',
+    group: 'engineering-integration',
+    groupLabel: '02 · Engineering & Integration Services',
+    inOneLine: 'Production support and AI tooling',
+    bestFit: 'Logistics enterprises needing 24/7 operational reliability & smart tooling',
+    whatItIs:
+      'Dedicated production support, live system & EDI monitoring, incident response, and internal AI tooling built around your environment.',
+    whoItsFor:
+      'Logistics IT and ops teams that need dependable SLA-backed production coverage alongside modern AI monitoring, triage, and productivity tooling.',
+    howWeDeliverIt:
+      'Our support engineers combine round-the-clock production monitoring and root-cause remediation with custom AI tooling for automated ticket triage, log diagnostics, and operational runbooks.',
+    whyItMatters:
+      'Mission-critical freight and EDI pipelines stay healthy 24/7 while AI-assisted diagnostics slash mean time to resolution.',
+    highlights: [
+      'Proactive production monitoring, alerting & SLA-backed incident response',
+      'AI-assisted exception triage, log diagnostics & internal ops tooling',
+      'Continuous hardening across EDI, APIs, TMS & database workloads',
+    ],
+    techStack: ['24/7 Production Support', 'AI Triage Tooling', 'Observability', 'EDI & API SRE'],
+    image: asset('/images/platforms-migration.jpg'),
+    accentColor: '#081c54',
   },
 ];
 

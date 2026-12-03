@@ -198,7 +198,7 @@ export function WhyUsPage() {
             <img src={asset('/images/warehouse-ops.jpg')} alt="3PL warehouse fulfillment technology" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           </div>
           <div style={{ borderRadius: 24, overflow: 'hidden', border: '1px solid var(--color-line)', height: 250 }}>
-            <img src={asset('/images/ai-freight.jpg')} alt="AI and Data Science for freight operations" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <img src={asset('/images/ai-freight.jpg')} alt="AI and Automation Solutions for freight operations" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           </div>
         </div>
 

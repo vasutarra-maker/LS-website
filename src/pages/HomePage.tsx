@@ -4,8 +4,6 @@ import { motion, AnimatePresence, useMotionValueEvent, useScroll } from 'framer-
 import { Boxes, FileText, Play, Plus, Ship, Truck } from 'lucide-react';
 import {
   DELIVERY_STEPS,
-  EDI_AREAS,
-  EDI_PLATFORMS,
   ENGAGEMENT_MODELS,
   LOGISTICS_FAQS,
   SERVICE_LINES,
@@ -14,6 +12,7 @@ import { CountUp, FadeOnScroll } from '../components/FadeOnScroll';
 import { MagneticButton } from '../components/MagneticButton';
 import { ShowreelModal } from '../components/ShowreelModal';
 import { HeroLogisticsScene } from '../components/HeroLogisticsScene';
+import { PartnersMarquee } from '../components/PartnersMarquee';
 import { asset } from '../utils/asset';
 import './HomePage.css';
 
@@ -123,145 +122,13 @@ function ReasonVectorIcon({ kind }: { kind: 'partner' | 'workflow' | 'platform' 
   );
 }
 
-const PILLAR_SECTIONS = [
-  {
-    number: '01',
-    id: 'edi-onboarding',
-    title: 'EDI Foundation & Integration',
-    description:
-      'Whether you trade with 40 partners or 400, we cover strategy, partner onboarding, mapping & translation, and direct ERP, WMS & TMS integration.',
-    viewMoreHref: '/edi/',
-    cards: [
-      {
-        title: EDI_AREAS[0].title,
-        description:
-          'A review of how your EDI works today, and a plan for where it should go. We audit every trading partner, document type, map, connection, error rate, and VAN fee so you know what to keep and fix first.',
-        href: `/edi/${EDI_AREAS[0].slug}/`,
-        image: asset('/images/edi-flow.jpg'),
-      },
-      {
-        title: EDI_AREAS[1].title,
-        description:
-          'Connecting a new trading partner from first contact through testing, certification, and go-live. We collect specs, configure IDs, exchange AS2/SFTP keys, test edge cases, and monitor production traffic.',
-        href: `/edi/${EDI_AREAS[1].slug}/`,
-        image: asset('/images/warehouse-ops.jpg'),
-      },
-      {
-        title: EDI_AREAS[2].title,
-        description:
-          'Building and maintaining maps in BizTalk Server, Cleo, IBM Sterling B2B Integrator, and CData. Every map is tested against partner guides for split shipments, partial receipts, and multi-stop loads.',
-        href: `/edi/${EDI_AREAS[2].slug}/`,
-        image: asset('/images/platforms-migration.jpg'),
-      },
-      {
-        title: EDI_AREAS[3].title,
-        description:
-          'Connecting EDI directly to the systems running your operation via database, file, message queue, and API layers — including REST/JSON to X12 bridges so zero documents are re-keyed by hand.',
-        href: `/edi/${EDI_AREAS[3].slug}/`,
-        image: asset('/images/hero-logistics.jpg'),
-      },
-    ],
-  },
-  {
-    number: '02',
-    id: 'edi-operations',
-    title: 'Connectivity, Support & Migration',
-    description:
-      'Keeping live transactions moving across AS2, SFTP, VAN, and APIs — from certification and 997/999 compliance to full Managed EDI and side-by-side platform upgrades.',
-    viewMoreHref: '/edi/managed-edi-services/',
-    cards: [
-      {
-        title: EDI_AREAS[4].title,
-        description:
-          'Setting up and maintaining AS2 with certificate tracking and MDN receipts, SFTP/FTPS, VAN mailboxes, direct partner migrations, HTTPS web services, and managed file transfer through Cleo.',
-        href: `/edi/${EDI_AREAS[4].slug}/`,
-        image: asset('/images/edi-flow.jpg'),
-      },
-      {
-        title: EDI_AREAS[5].title,
-        description:
-          'Proving every document meets partner rules before production and staying compliant afterwards. We validate syntax, reconcile 997, 999, and TA1 acknowledgments, and prevent costly chargebacks.',
-        href: `/edi/${EDI_AREAS[5].slug}/`,
-        image: asset('/images/warehouse-ops.jpg'),
-      },
-      {
-        title: 'Support & Managed EDI',
-        description:
-          'Day-to-day live transaction monitoring, exception handling, root cause analysis, and missing acknowledgment follow-ups — or full outsourced EDI ownership under one predictable agreement.',
-        href: `/edi/${EDI_AREAS[7].slug}/`,
-        image: asset('/images/hero-logistics.jpg'),
-      },
-      {
-        title: EDI_AREAS[8].title,
-        description:
-          'Moving off older BizTalk Server versions, legacy Cleo or Sterling installs, or home-grown scripts in planned waves. We run old and new side by side so live trading is never disrupted.',
-        href: `/edi/${EDI_AREAS[8].slug}/`,
-        image: asset('/images/platforms-migration.jpg'),
-      },
-    ],
-  },
-  {
-    number: '03',
-    id: 'logistics-engineering',
-    title: 'Logistics Engineering & AI',
-    description:
-      'Five complementary service lines built on 14 years of logistics-only experience — planned, built, and scaled by our 400-engineer team.',
-    viewMoreHref: '/services/',
-    cards: [
-      {
-        title: SERVICE_LINES[1].title,
-        description:
-          'Technology roadmaps, architecture, and custom logistics software built by one team in Java and Spring Boot, Python, Ruby on Rails, React, native iOS/Android, and Terraform.',
-        href: `/services/${SERVICE_LINES[1].slug}/`,
-        image: SERVICE_LINES[1].image,
-      },
-      {
-        title: SERVICE_LINES[2].title,
-        description:
-          'Engineers from our 400-engineer bench built over 14 years in logistics. Specialists arrive fluent in load tenders, ASNs, and freight invoices — productive from the very first sprint.',
-        href: `/services/${SERVICE_LINES[2].slug}/`,
-        image: SERVICE_LINES[2].image,
-      },
-      {
-        title: SERVICE_LINES[3].title,
-        description:
-          'Forecasting, exception pattern detection, and workflow automation built on operational telemetry from your EDI, TMS, and WMS — leveraging enterprise platforms such as IBM watsonx.',
-        href: `/services/${SERVICE_LINES[3].slug}/`,
-        image: SERVICE_LINES[3].image,
-      },
-      {
-        title: SERVICE_LINES[5].title,
-        description:
-          'Phased modernization off ageing core applications paired with supply chain sustainability tooling for emissions reporting, route optimization, and partner EDI/telematics capture.',
-        href: `/services/${SERVICE_LINES[5].slug}/`,
-        image: SERVICE_LINES[5].image,
-      },
-    ],
-  },
-];
-
-const PLATFORM_SHOWCASE = [
-  {
-    ...EDI_PLATFORMS[0],
-    tags: ['Integration', 'Orchestration', 'Legacy Upgrades'],
-    image: asset('/images/platforms-migration.jpg'),
-  },
-  {
-    ...EDI_PLATFORMS[1],
-    tags: ['B2B & EDI', 'Managed File Transfer', 'AS2 / SFTP'],
-    image: asset('/images/edi-flow.jpg'),
-  },
-  {
-    ...EDI_PLATFORMS[2],
-    tags: ['High-Volume B2B', 'Trading Partners', 'X12'],
-    image: asset('/images/hero-logistics.jpg'),
-  },
-  {
-    ...EDI_PLATFORMS[3],
-    tags: ['Data Connectivity', 'API-to-EDI', 'ERP / WMS'],
-    image: asset('/images/ai-freight.jpg'),
-  },
-];
+const PLATFORM_SHOWCASE = SERVICE_LINES.filter((s) => s.group === 'ai-automation').map((srv) => ({
+  slug: srv.slug,
+  name: srv.title,
+  whatItIs: srv.whatItIs,
+  tags: srv.subItems ? srv.subItems.map((item) => item.label) : [],
+  image: srv.image,
+}));
 
 const HOW_WE_WORK_TABS = [
   {
@@ -376,7 +243,7 @@ export function HomePage() {
             <Link to="/edi/" className="rn-underlined-link rn-underlined-zigzag">
               Automate the routine.
             </Link>
-            <Link to="/services/ai-data-science/" className="rn-underlined-link rn-underlined-waved">
+            <Link to="/services/#ai-automation-solutions" className="rn-underlined-link rn-underlined-waved">
               Accelerate with AI
             </Link>
           </motion.h1>
@@ -417,7 +284,7 @@ export function HomePage() {
         </div>
 
         {/* Bottom-right vertical scroll indicator (matching reference screenshot 1) */}
-        <a href="#intro" className="rn-hero-scroll" aria-label="Scroll to introduction">
+        <a href="#partners" className="rn-hero-scroll" aria-label="Scroll to partners">
           <span className="rn-hero-scroll-dot" />
           <span className="rn-hero-scroll-track">
             <span className="rn-hero-scroll-thumb" />
@@ -425,6 +292,9 @@ export function HomePage() {
           <span className="rn-hero-scroll-ring" />
         </a>
       </section>
+
+      {/* 1B. OUR PARTNERS TRUSTED NETWORK MARQUEE */}
+      <PartnersMarquee />
 
       {/* 2. INTRODUCTION / WHAT WE DO */}
       <section id="intro" className="rn-section">
@@ -489,56 +359,15 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4, 5, 6. STICKY 01 / 02 / 03 SERVICE & EDI PILLARS (matching ref image 1 & 2 hover reveal) */}
-      {PILLAR_SECTIONS.map((pillar) => (
-        <section key={pillar.id} id={pillar.id} className="rn-section">
-          <div className="rn-container">
-            <div className="rn-row">
-              <div className="rn-col-5 rn-sticky">
-                <FadeOnScroll>
-                  <div className="rn-pillar-num">{pillar.number}</div>
-                  <h2 style={{ fontSize: 'var(--text-h2)', maxWidth: 360 }}>{pillar.title}</h2>
-                </FadeOnScroll>
-              </div>
-
-              <div className="rn-col-7">
-                <FadeOnScroll>
-                  <p className="rn-pillar-lead">{pillar.description}</p>
-                  <MagneticButton to={pillar.viewMoreHref} variant="outline" size="md">
-                    View More
-                  </MagneticButton>
-                </FadeOnScroll>
-
-                <div className="rn-cards-grid">
-                  {pillar.cards.map((card, cIdx) => (
-                    <FadeOnScroll key={card.title} delay={cIdx * 0.06}>
-                      <Link to={card.href} className="rn-reveal-card">
-                        <div className="rn-reveal-card-text">
-                          <h3 className="rn-reveal-card-title">{card.title}</h3>
-                          <p className="rn-reveal-card-desc">{card.description}</p>
-                        </div>
-                        <div className="rn-reveal-card-image">
-                          <img src={card.image} alt={card.title} loading="lazy" />
-                        </div>
-                      </Link>
-                    </FadeOnScroll>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      ))}
-
-      {/* 7. PLATFORMS WE WORK WITH (Sticky 2-col scrollytelling matching ref image 1 & 2) */}
+      {/* 7. 01 · AI & AUTOMATION SOLUTIONS (Sticky 2-col scrollytelling 4 cards) */}
       <section className="rn-section" style={{ paddingBottom: 0 }}>
         <div className="rn-container">
           <FadeOnScroll>
             <h2 style={{ fontSize: 'var(--text-h2)', lineHeight: 1.22, maxWidth: 740, marginBottom: 14 }}>
-              Platforms We Work With Across the Logistics Ecosystem
+              AI &amp; Automation Solutions
             </h2>
             <p style={{ color: 'var(--color-muted)', maxWidth: 640 }}>
-              We have deep production experience on the platforms most logistics EDI runs on. Most of our clients run two or three of these side by side, often with older versions in the mix.
+              Agents that remove manual work across freight operations, finance &amp; back office, conversation &amp; insight, and build &amp; automate pipelines.
             </p>
           </FadeOnScroll>
         </div>
@@ -556,13 +385,13 @@ export function HomePage() {
                 transition={{ duration: 0.34, delay: 0, ease: [0.16, 1, 0.3, 1] }}
               >
                 <div className="rn-platform-label">{currentPlatform.name}</div>
-                <h3 className="rn-platform-headline">{currentPlatform.whatWeDo}</h3>
+                <h3 className="rn-platform-headline">{currentPlatform.whatItIs}</h3>
                 <div className="rn-platform-tags-row">
                   {currentPlatform.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
-                <MagneticButton to={`/platforms/#${currentPlatform.slug}`} variant="outline" size="md">
+                <MagneticButton to={`/services/${currentPlatform.slug}/`} variant="outline" size="md">
                   View More
                 </MagneticButton>
               </motion.div>
@@ -586,13 +415,13 @@ export function HomePage() {
             <div key={item.slug} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
               <FadeOnScroll delay={0}>
                 <div className="rn-platform-label" style={{ marginBottom: 10 }}>{item.name}</div>
-                <h3 className="rn-platform-headline" style={{ fontSize: 22, marginBottom: 12 }}>{item.whatWeDo}</h3>
+                <h3 className="rn-platform-headline" style={{ fontSize: 22, marginBottom: 12 }}>{item.whatItIs}</h3>
                 <div className="rn-platform-tags-row" style={{ marginBottom: 18 }}>
                   {item.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
-                <MagneticButton to={`/platforms/#${item.slug}`} variant="outline" size="sm">
+                <MagneticButton to={`/services/${item.slug}/`} variant="outline" size="sm">
                   View More
                 </MagneticButton>
               </FadeOnScroll>
@@ -746,7 +575,7 @@ export function HomePage() {
                   <Link to="/platforms/">
                     <LaurelWreath top="4 Platforms" middle="BIZTALK · CLEO" bottom="Sterling & CData" />
                   </Link>
-                  <Link to="/services/legacy-migration/" className="rn-partner-badge">
+                  <Link to="/services/integration-edi/" className="rn-partner-badge">
                     <span
                       style={{
                         width: 34,

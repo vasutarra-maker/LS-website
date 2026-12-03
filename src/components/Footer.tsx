@@ -2,11 +2,9 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import {
+  AI_SOLUTIONS_NAV,
   COMPANY_NAV,
-  EDI_CAPABILITIES_NAV,
-  PLATFORMS_NAV,
-  SERVICE_LINES_NAV,
-  STANDARDS_NAV,
+  ENGINEERING_SERVICES_NAV,
 } from '../data/navigation';
 import { BrandLogo } from './BrandLogo';
 import { FadeOnScroll } from './FadeOnScroll';
@@ -30,10 +28,10 @@ export function Footer() {
 
         <div className="rn-footer-sitemap">
           <div>
-            <Link to="/services/" className="rn-footer-col-title">
-              Service Lines
+            <Link to="/services/#ai-automation-solutions" className="rn-footer-col-title">
+              AI &amp; Automation
             </Link>
-            {SERVICE_LINES_NAV.map((l) => (
+            {AI_SOLUTIONS_NAV.map((l) => (
               <Link key={l.to} to={l.to} className="rn-footer-link">
                 {l.label}
               </Link>
@@ -41,36 +39,14 @@ export function Footer() {
           </div>
 
           <div>
-            <Link to="/edi/" className="rn-footer-col-title">
-              EDI Capabilities (1–9)
+            <Link to="/services/#engineering-integration-services" className="rn-footer-col-title">
+              Engineering &amp; Integration
             </Link>
-            {EDI_CAPABILITIES_NAV.map((l) => (
+            {ENGINEERING_SERVICES_NAV.map((l) => (
               <Link key={l.to} to={l.to} className="rn-footer-link">
                 {l.label}
               </Link>
             ))}
-          </div>
-
-          <div>
-            <Link to="/platforms/" className="rn-footer-col-title">
-              Platforms
-            </Link>
-            {PLATFORMS_NAV.map((l) => (
-              <Link key={l.to} to={l.to} className="rn-footer-link">
-                {l.label}
-              </Link>
-            ))}
-
-            <div style={{ marginTop: 24 }}>
-              <Link to="/edi-standards/" className="rn-footer-col-title">
-                Standards &amp; Documents
-              </Link>
-              {STANDARDS_NAV.map((l) => (
-                <Link key={l.to} to={l.to} className="rn-footer-link">
-                  {l.label}
-                </Link>
-              ))}
-            </div>
           </div>
 
           <div>
@@ -80,14 +56,14 @@ export function Footer() {
                 {l.label}
               </Link>
             ))}
+          </div>
 
-            <div style={{ marginTop: 24 }}>
-              <div className="rn-footer-col-title">Who We Serve</div>
-              <div className="rn-footer-link">3PLs</div>
-              <div className="rn-footer-link">Freight Forwarders</div>
-              <div className="rn-footer-link">Warehouse Operators</div>
-              <div className="rn-footer-link">Last-Mile Carriers</div>
-            </div>
+          <div>
+            <div className="rn-footer-col-title">Who We Serve</div>
+            <div className="rn-footer-link">3PLs</div>
+            <div className="rn-footer-link">Freight Forwarders</div>
+            <div className="rn-footer-link">Warehouse Operators</div>
+            <div className="rn-footer-link">Last-Mile Carriers</div>
           </div>
         </div>
 

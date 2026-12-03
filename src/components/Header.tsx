@@ -4,17 +4,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import {
+  AI_SOLUTIONS_NAV,
   COMPANY_NAV,
-  EDI_CAPABILITIES_NAV,
-  PLATFORMS_NAV,
-  SERVICE_LINES_NAV,
-  STANDARDS_NAV,
+  ENGINEERING_SERVICES_NAV,
 } from '../data/navigation';
 import { BrandLogo } from './BrandLogo';
 import { MagneticButton } from './MagneticButton';
 import './Header.css';
 
-type DropdownKey = 'services' | 'edi' | 'company' | null;
+type DropdownKey = 'services' | 'company' | null;
 
 export function Header() {
   const { theme, toggleTheme, setTheme } = useTheme();
@@ -74,39 +72,6 @@ export function Header() {
                 />
               </button>
             </div>
-
-            <div onMouseEnter={() => setActiveDropdown('edi')}>
-              <button
-                type="button"
-                className={`rn-nav-link ${activeDropdown === 'edi' || location.pathname.startsWith('/edi') ? 'active' : ''}`}
-                onClick={() => setActiveDropdown((d) => (d === 'edi' ? null : 'edi'))}
-              >
-                <span>EDI Capabilities</span>
-                <ChevronDown
-                  size={15}
-                  style={{
-                    transform: activeDropdown === 'edi' ? 'rotate(180deg)' : 'rotate(0)',
-                    transition: 'transform 0.2s ease',
-                  }}
-                />
-              </button>
-            </div>
-
-            <NavLink
-              to="/platforms/"
-              className={({ isActive }) => `rn-nav-link ${isActive ? 'active' : ''}`}
-              onMouseEnter={() => setActiveDropdown(null)}
-            >
-              Platforms
-            </NavLink>
-
-            <NavLink
-              to="/edi-standards/"
-              className={({ isActive }) => `rn-nav-link ${isActive ? 'active' : ''}`}
-              onMouseEnter={() => setActiveDropdown(null)}
-            >
-              Standards
-            </NavLink>
 
             <div onMouseEnter={() => setActiveDropdown('company')}>
               <button
@@ -184,7 +149,7 @@ export function Header() {
               <div className="rn-container-large">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22 }}>
                   <span className="rn-headline" style={{ marginBottom: 0 }}>
-                    Six Specialized Logistics Service Lines · Innovate, Automate &amp; Predict
+                    AI &amp; Automation Solutions + Engineering &amp; Integration Services
                   </span>
                   <button
                     type="button"
@@ -196,21 +161,21 @@ export function Header() {
                   </button>
                 </div>
 
-                <div className="rn-megamenu-grid-company">
+                <div className="rn-megamenu-grid-services">
                   <div>
                     <MagneticButton to="/services/" variant="outline" size="md">
                       All Services
                     </MagneticButton>
                     <p style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 14, lineHeight: 1.55 }}>
-                      14 years exclusively in logistics. 400 engineers serving 3PLs, freight forwarders, warehouse operators, and last-mile carriers.
+                      Agents that remove manual work paired with enterprise TMS, EDI, mobile, and production support engineering.
                     </p>
                   </div>
 
                   <div>
-                    <Link to="/services/" className="rn-megamenu-col-title">
-                      Core Service Lines
+                    <Link to="/services/#ai-automation-solutions" className="rn-megamenu-col-title">
+                      01 · AI &amp; Automation
                     </Link>
-                    {SERVICE_LINES_NAV.map((item) => (
+                    {AI_SOLUTIONS_NAV.map((item) => (
                       <Link key={item.to} to={item.to} className="rn-megamenu-link">
                         {item.label}
                       </Link>
@@ -218,91 +183,10 @@ export function Header() {
                   </div>
 
                   <div>
-                    <Link to="/edi/" className="rn-megamenu-col-title">
-                      EDI Lifecycle Areas
+                    <Link to="/services/#engineering-integration-services" className="rn-megamenu-col-title">
+                      02 · Engineering &amp; Integration
                     </Link>
-                    {EDI_CAPABILITIES_NAV.slice(0, 5).map((item) => (
-                      <Link key={item.to} to={item.to} className="rn-megamenu-link">
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-
-                  <div>
-                    <Link to="/platforms/" className="rn-megamenu-col-title">
-                      Platforms &amp; Standards
-                    </Link>
-                    {PLATFORMS_NAV.map((item) => (
-                      <Link key={item.to} to={item.to} className="rn-megamenu-link">
-                        {item.label}
-                      </Link>
-                    ))}
-                    <Link to="/edi-standards/" className="rn-megamenu-link" style={{ color: 'var(--brand-secondary)', marginTop: 6, fontWeight: 500 }}>
-                      View all X12 EDI standards →
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {activeDropdown === 'edi' && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="rn-megamenu"
-            >
-              <div className="rn-container-large">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22 }}>
-                  <span className="rn-headline" style={{ marginBottom: 0 }}>Whole-Lifecycle EDI Capabilities</span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveDropdown(null)}
-                    aria-label="Close submenu"
-                    style={{ padding: 6, borderRadius: '50%', border: '1px solid var(--color-line)' }}
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-
-                <div className="rn-megamenu-grid-company">
-                  <div>
-                    <MagneticButton to="/edi/" variant="outline" size="md">
-                      EDI Hub (1–10)
-                    </MagneticButton>
-                    <p style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 14, lineHeight: 1.55 }}>
-                      Pick one area or take the full lifecycle — from strategy and partner onboarding to 24/7 support and migration.
-                    </p>
-                  </div>
-
-                  <div>
-                    <span className="rn-megamenu-col-title">Onboarding &amp; Translation</span>
-                    {EDI_CAPABILITIES_NAV.slice(0, 5).map((item) => (
-                      <Link key={item.to} to={item.to} className="rn-megamenu-link">
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-
-                  <div>
-                    <span className="rn-megamenu-col-title">Operations &amp; Migration</span>
-                    {EDI_CAPABILITIES_NAV.slice(5).map((item) => (
-                      <Link key={item.to} to={item.to} className="rn-megamenu-link">
-                        {item.label}
-                      </Link>
-                    ))}
-                    <Link to="/platforms/" className="rn-megamenu-link">
-                      10. Platforms We Work With
-                    </Link>
-                  </div>
-
-                  <div>
-                    <Link to="/edi-standards/" className="rn-megamenu-col-title">
-                      Standards &amp; Documents
-                    </Link>
-                    {STANDARDS_NAV.map((item) => (
+                    {ENGINEERING_SERVICES_NAV.map((item) => (
                       <Link key={item.to} to={item.to} className="rn-megamenu-link">
                         {item.label}
                       </Link>
@@ -334,7 +218,7 @@ export function Header() {
                   </button>
                 </div>
 
-                <div className="rn-megamenu-grid-company">
+                <div className="rn-megamenu-grid-services">
                   <div>
                     <MagneticButton to="/how-we-work/" variant="outline" size="md">
                       How We Work
@@ -355,15 +239,6 @@ export function Header() {
                     <Link to="/how-we-work/#models" className="rn-megamenu-link">Project (Fixed scope &amp; timeline)</Link>
                     <Link to="/how-we-work/#models" className="rn-megamenu-link">Dedicated Team (400-engineer bench)</Link>
                     <Link to="/how-we-work/#models" className="rn-megamenu-link">Managed Service (Full EDI ownership)</Link>
-                  </div>
-
-                  <div>
-                    <span className="rn-megamenu-col-title">Platforms We Master</span>
-                    {PLATFORMS_NAV.map((item) => (
-                      <Link key={item.to} to={item.to} className="rn-megamenu-link">
-                        {item.label}
-                      </Link>
-                    ))}
                   </div>
                 </div>
               </div>
@@ -411,32 +286,16 @@ export function Header() {
                   onClick={() => setMobileAccordion((a) => (a === 'services' ? null : 'services'))}
                   style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 20, fontWeight: 500, padding: '8px 0' }}
                 >
-                  <span>Service Lines (6)</span>
+                  <span>Services</span>
                   <ChevronDown size={20} style={{ transform: mobileAccordion === 'services' ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
                 </button>
                 {mobileAccordion === 'services' && (
                   <div style={{ paddingTop: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    <Link to="/services/" className="rn-megamenu-col-title" style={{ fontSize: 14 }}>All Six Services</Link>
-                    {SERVICE_LINES_NAV.map((l) => (
+                    <Link to="/services/" className="rn-megamenu-col-title" style={{ fontSize: 14 }}>All Services</Link>
+                    {AI_SOLUTIONS_NAV.map((l) => (
                       <Link key={l.to} to={l.to} className="rn-megamenu-link">{l.label}</Link>
                     ))}
-                  </div>
-                )}
-              </div>
-
-              <div style={{ borderBottom: '1px solid var(--color-line)', paddingBottom: 12 }}>
-                <button
-                  type="button"
-                  onClick={() => setMobileAccordion((a) => (a === 'edi' ? null : 'edi'))}
-                  style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 20, fontWeight: 500, padding: '8px 0' }}
-                >
-                  <span>EDI Capabilities (1–9)</span>
-                  <ChevronDown size={20} style={{ transform: mobileAccordion === 'edi' ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
-                </button>
-                {mobileAccordion === 'edi' && (
-                  <div style={{ paddingTop: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    <Link to="/edi/" className="rn-megamenu-col-title" style={{ fontSize: 14 }}>Full EDI Hub</Link>
-                    {EDI_CAPABILITIES_NAV.map((l) => (
+                    {ENGINEERING_SERVICES_NAV.map((l) => (
                       <Link key={l.to} to={l.to} className="rn-megamenu-link">{l.label}</Link>
                     ))}
                   </div>
@@ -444,8 +303,6 @@ export function Header() {
               </div>
 
               {[
-                { label: 'Platforms (BizTalk, Cleo, Sterling, CData)', to: '/platforms/' },
-                { label: 'EDI Standards & Documents', to: '/edi-standards/' },
                 { label: 'How We Work', to: '/how-we-work/' },
                 { label: 'Why Logistics Studio', to: '/why-logistics-studio/' },
                 { label: 'Contact Us', to: '/contact/' },
