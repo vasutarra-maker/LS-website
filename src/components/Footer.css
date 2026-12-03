@@ -1,0 +1,113 @@
+.rn-footer {
+  padding-top: var(--spacing-section);
+  padding-bottom: 48px;
+  border-top: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+}
+
+.rn-footer-cta {
+  margin-bottom: 56px;
+}
+
+.rn-footer-cta-link {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 84px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.rn-footer-sitemap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.rn-footer-col-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 14px;
+  color: var(--color-ink);
+  transition: color 0.15s ease;
+}
+
+.rn-footer-col-title:hover {
+  color: var(--color-brand);
+}
+
+.rn-footer-link {
+  display: block;
+  font-size: 14px;
+  color: var(--color-muted);
+  padding: 4px 0;
+  transition: color 0.15s ease;
+}
+
+.rn-footer-link:hover {
+  color: var(--color-brand);
+}
+
+.rn-footer-contact-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.rn-footer-contact-label {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+
+.rn-footer-contact-val {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition: color 0.15s ease;
+}
+
+.rn-footer-contact-val:hover {
+  color: var(--color-brand);
+}
+
+.rn-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-top: 28px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.rn-footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.rn-footer-legal-links a:hover,
+.rn-footer-legal-links button:hover {
+  color: var(--color-brand);
+}
+
+@media (max-width: 960px) {
+  .rn-footer-sitemap,
+  .rn-footer-contact-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .rn-footer-sitemap,
+  .rn-footer-contact-row {
+    grid-template-columns: 1fr;
+  }
+}
