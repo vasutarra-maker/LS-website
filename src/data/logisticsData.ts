@@ -89,7 +89,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     slug: 'freight-operations',
     title: 'Freight Operations',
     group: 'ai-automation',
-    groupLabel: '01 · AI & Automation Solutions',
+    groupLabel: 'AI & Automation Solutions',
     inOneLine: 'Loads, orders, rates and shipment visibility, handled by agents.',
     bestFit: 'Freight brokerages, 3PLs, carriers & dispatch teams',
     whatItIs:
@@ -120,7 +120,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     slug: 'finance-back-office',
     title: 'Finance & Back Office',
     group: 'ai-automation',
-    groupLabel: '01 · AI & Automation Solutions',
+    groupLabel: 'AI & Automation Solutions',
     inOneLine: 'Invoices and shipping documents, processed without re-keying.',
     bestFit: 'Logistics billing, AP/AR, audit & back-office document teams',
     whatItIs:
@@ -148,7 +148,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     slug: 'conversation-insight',
     title: 'Conversation & Insight',
     group: 'ai-automation',
-    groupLabel: '01 · AI & Automation Solutions',
+    groupLabel: 'AI & Automation Solutions',
     inOneLine: 'Instant answers, analytics and calls for teams and customers.',
     bestFit: 'Customer support, carrier sales, dispatch & leadership teams',
     whatItIs:
@@ -177,7 +177,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     slug: 'build-automate',
     title: 'Build & Automate',
     group: 'ai-automation',
-    groupLabel: '01 · AI & Automation Solutions',
+    groupLabel: 'AI & Automation Solutions',
     inOneLine: 'Workflow automation, custom AI models and agentic AI.',
     bestFit: 'Logistics enterprises building proprietary automation & AI pipelines',
     whatItIs:
@@ -206,7 +206,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     slug: 'enterprise-solutions',
     title: 'Enterprise Solutions',
     group: 'engineering-integration',
-    groupLabel: '02 · Engineering & Integration Services',
+    groupLabel: 'Engineering & Integration Services',
     inOneLine: 'TMS modules, APIs, web apps, documents',
     bestFit: '3PLs, freight forwarders & logistics enterprises scaling core software',
     whatItIs:
@@ -230,7 +230,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     slug: 'integration-edi',
     title: 'Integration & EDI',
     group: 'engineering-integration',
-    groupLabel: '02 · Engineering & Integration Services',
+    groupLabel: 'Engineering & Integration Services',
     inOneLine: 'EDI, TMS and API connectivity',
     bestFit: '3PLs, warehouses & carriers connecting partners, ERPs and TMS/WMS',
     whatItIs:
@@ -254,7 +254,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     slug: 'mobile-development',
     title: 'Mobile Development',
     group: 'engineering-integration',
-    groupLabel: '02 · Engineering & Integration Services',
+    groupLabel: 'Engineering & Integration Services',
     inOneLine: 'Android, iOS and cross-platform apps',
     bestFit: 'Fleets, last-mile carriers, drivers & warehouse floor teams',
     whatItIs:
@@ -278,7 +278,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     slug: 'technology-support',
     title: 'Technology & Support',
     group: 'engineering-integration',
-    groupLabel: '02 · Engineering & Integration Services',
+    groupLabel: 'Engineering & Integration Services',
     inOneLine: 'Production support and AI tooling',
     bestFit: 'Logistics enterprises needing 24/7 operational reliability & smart tooling',
     whatItIs:

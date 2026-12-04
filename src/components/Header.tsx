@@ -173,7 +173,7 @@ export function Header() {
 
                   <div>
                     <Link to="/services/#ai-automation-solutions" className="rn-megamenu-col-title">
-                      01 · AI &amp; Automation
+                      AI &amp; Automation
                     </Link>
                     {AI_SOLUTIONS_NAV.map((item) => (
                       <Link key={item.to} to={item.to} className="rn-megamenu-link">
@@ -184,7 +184,7 @@ export function Header() {
 
                   <div>
                     <Link to="/services/#engineering-integration-services" className="rn-megamenu-col-title">
-                      02 · Engineering &amp; Integration
+                      Engineering &amp; Integration
                     </Link>
                     {ENGINEERING_SERVICES_NAV.map((item) => (
                       <Link key={item.to} to={item.to} className="rn-megamenu-link">

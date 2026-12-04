@@ -13,7 +13,7 @@ const PARTNER_LOGOS: PartnerLogoItem[] = [
     id: 'becker',
     name: 'Becker Logistics',
     render: () => (
-      <svg width="154" height="44" viewBox="0 0 154 44" fill="none" aria-label="Becker Logistics">
+      <svg width="144" height="40" viewBox="0 0 154 44" fill="none" aria-label="Becker Logistics">
         <text
           x="4"
           y="25"
@@ -50,7 +50,7 @@ const PARTNER_LOGOS: PartnerLogoItem[] = [
     id: 'pgt',
     name: 'PGT Services',
     render: () => (
-      <svg width="160" height="44" viewBox="0 0 160 44" fill="none" aria-label="PGT Services">
+      <svg width="148" height="40" viewBox="0 0 160 44" fill="none" aria-label="PGT Services">
         <path d="M8 7H22L36 22L22 37H8L22 22L8 7Z" fill="currentColor" />
         <text
           x="43"
@@ -83,7 +83,7 @@ const PARTNER_LOGOS: PartnerLogoItem[] = [
     id: 'echo',
     name: 'Echo Global Logistics',
     render: () => (
-      <svg width="124" height="44" viewBox="0 0 124 44" fill="none" aria-label="Echo Global Logistics">
+      <svg width="118" height="40" viewBox="0 0 124 44" fill="none" aria-label="Echo Global Logistics">
         <text
           x="10"
           y="29"
@@ -104,7 +104,7 @@ const PARTNER_LOGOS: PartnerLogoItem[] = [
     id: 'jb-hunt',
     name: 'J.B. Hunt',
     render: () => (
-      <svg width="166" height="44" viewBox="0 0 166 44" fill="none" aria-label="J.B. Hunt">
+      <svg width="152" height="40" viewBox="0 0 166 44" fill="none" aria-label="J.B. Hunt">
         <rect x="4" y="6" width="158" height="32" stroke="currentColor" strokeWidth="2.4" />
         <path d="M12 13L38 30H24L12 22V13Z" stroke="currentColor" strokeWidth="1.5" />
         <path d="M154 13L128 30H142L154 22V13Z" stroke="currentColor" strokeWidth="1.5" />
@@ -129,7 +129,7 @@ const PARTNER_LOGOS: PartnerLogoItem[] = [
     id: 'transplace',
     name: 'Transplace',
     render: () => (
-      <svg width="212" height="44" viewBox="0 0 212 44" fill="none" aria-label="Transplace">
+      <svg width="176" height="40" viewBox="0 0 212 44" fill="none" aria-label="Transplace">
         <text
           x="6"
           y="30"
@@ -149,7 +149,7 @@ const PARTNER_LOGOS: PartnerLogoItem[] = [
     id: 'tank',
     name: 'Tank Logistics',
     render: () => (
-      <svg width="108" height="44" viewBox="0 0 108 44" fill="none" aria-label="Tank">
+      <svg width="102" height="40" viewBox="0 0 108 44" fill="none" aria-label="Tank">
         <text
           x="10"
           y="30"
@@ -166,6 +166,37 @@ const PARTNER_LOGOS: PartnerLogoItem[] = [
   },
 ];
 
+function MarqueeRow({
+  items,
+  direction,
+  prefix,
+}: {
+  items: PartnerLogoItem[];
+  direction: 'left' | 'right';
+  prefix: string;
+}) {
+  return (
+    <div className="ls-partners-marquee">
+      <div className={`ls-partners-track ls-partners-track--${direction}`}>
+        <div className="ls-partners-group">
+          {items.map((partner) => (
+            <div key={`${prefix}-${partner.id}`} className="ls-partner-card" title={partner.name}>
+              {partner.render()}
+            </div>
+          ))}
+        </div>
+        <div className="ls-partners-group" aria-hidden="true">
+          {items.map((partner) => (
+            <div key={`${prefix}-dup-${partner.id}`} className="ls-partner-card">
+              {partner.render()}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function PartnersMarquee() {
   return (
     <section id="partners" className="ls-partners-section" aria-label="Our Trusted Clients">
@@ -179,23 +210,8 @@ export function PartnersMarquee() {
         </FadeOnScroll>
       </div>
 
-      <div className="ls-partners-marquee">
-        <div className="ls-partners-track">
-          <div className="ls-partners-group">
-            {PARTNER_LOGOS.map((partner) => (
-              <div key={partner.id} className="ls-partner-logo" title={partner.name}>
-                {partner.render()}
-              </div>
-            ))}
-          </div>
-          <div className="ls-partners-group" aria-hidden="true">
-            {PARTNER_LOGOS.map((partner) => (
-              <div key={`${partner.id}-dup`} className="ls-partner-logo">
-                {partner.render()}
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="ls-partners-rows">
+        <MarqueeRow items={PARTNER_LOGOS} direction="left" prefix="r1" />
       </div>
     </section>
   );
