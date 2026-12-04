@@ -3,7 +3,6 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { FixedSocialRail } from './components/FixedSocialRail';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { EdiHubPage } from './pages/EdiHubPage';
@@ -66,7 +65,6 @@ export function App() {
             </Routes>
           </main>
           <Footer />
-          <FixedSocialRail />
         </div>
       </BrowserRouter>
     </ThemeProvider>

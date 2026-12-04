@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import {
   AI_SOLUTIONS_NAV,
   COMPANY_NAV,
@@ -15,7 +14,6 @@ import './Header.css';
 type DropdownKey = 'services' | 'company' | null;
 
 export function Header() {
-  const { theme, toggleTheme, setTheme } = useTheme();
   const [activeDropdown, setActiveDropdown] = useState<DropdownKey>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>('services');
@@ -100,24 +98,6 @@ export function Header() {
           </nav>
 
           <div className="rn-header-actions">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="rn-theme-btn"
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-              title={`Theme: ${theme === 'light' ? 'Light' : 'Dark'}`}
-            >
-              <motion.span
-                key={theme}
-                initial={{ y: -14, opacity: 0, rotate: -30 }}
-                animate={{ y: 0, opacity: 1, rotate: 0 }}
-                transition={{ duration: 0.25 }}
-                style={{ display: 'flex' }}
-              >
-                {theme === 'light' ? <Sun size={18} /> : <Moon size={18} />}
-              </motion.span>
-            </button>
-
             <div className="rn-header-estimate-desktop">
               <MagneticButton to="/contact/" variant="brand" size="sm">
                 Talk to Us
@@ -315,40 +295,6 @@ export function Header() {
                   {item.label}
                 </Link>
               ))}
-
-              <div style={{ marginTop: 16 }}>
-                <div className="rn-headline">UI Theme</div>
-                <div style={{ display: 'inline-flex', borderRadius: 99, border: '1.5px solid var(--color-line)', padding: 4, gap: 4 }}>
-                  <button
-                    type="button"
-                    onClick={() => setTheme('dark')}
-                    style={{
-                      padding: '8px 20px',
-                      borderRadius: 99,
-                      fontSize: 14,
-                      fontWeight: 500,
-                      background: theme === 'dark' ? 'var(--brand-secondary)' : 'transparent',
-                      color: theme === 'dark' ? '#fff' : 'var(--color-muted)',
-                    }}
-                  >
-                    Dark
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTheme('light')}
-                    style={{
-                      padding: '8px 20px',
-                      borderRadius: 99,
-                      fontSize: 14,
-                      fontWeight: 500,
-                      background: theme === 'light' ? 'var(--brand-primary)' : 'transparent',
-                      color: theme === 'light' ? '#fff' : 'var(--color-muted)',
-                    }}
-                  >
-                    Light
-                  </button>
-                </div>
-              </div>
 
               <div style={{ marginTop: 16 }}>
                 <MagneticButton to="/contact/" variant="brand" size="lg">
